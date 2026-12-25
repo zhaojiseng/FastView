@@ -1,0 +1,24 @@
+[package]
+name = "fastview-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Ultra-low-memory native Windows multi-monitor real-time layout preview tool"
+readme = "../../README.md"
+
+[[bin]]
+name = "fastview"
+path = "src/main.rs"
+
+[dependencies]
+fastview-core = { path = "../fastview-core" }
+fastview-platform = { path = "../fastview-platform" }
+fastview-capture = { path = "../fastview-capture" }
+fastview-render = { path = "../fastview-render" }
+windows = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Threading",
+    "Win32_UI_WindowsAndMessaging",
+] }
